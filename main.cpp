@@ -115,7 +115,7 @@ class LockerRoom{
     }
 
 
-    void lockerSurrender(int no){
+    void surrenderLocker(int no){
         if(no<1 || no>total_lockers){
             throw string("Invalid Locker Number");
         }
@@ -139,10 +139,133 @@ class LockerRoom{
         
     }
 
+    void showOverDue(int currentyear){
+        cout<<"\n---OverDue Lockers---\n";
+        bool found=false;
+        for(int i=0;i<total_lockers;i++){
+            if(lockers[i].occupied && currentyear>lockers[i].lastPaidYear){
+                int yearsDue=currentyear-lockers[i].lastPaidYear;
+                int amount=yearsDue*lockers[i].rent;
+
+                cout << "Locker No: " << lockers[i].lockerno
+                     << ", Customer: " << lockers[i].customer.name
+                     << ", Size: " << lockers[i].size
+                     << ", Years Due: " << yearsDue
+                     << ", Amount Due: " << amount << endl;
+
+                     found=true;
+            }
+        }
+        if(!found){
+            cout<<"No OverDue Lockers..."<<endl;
+        }
+
+    }
+
+
+    void showLockers()
+    {
+        cout << "\n--- Locker Details ---\n";
+
+        for(int i = 0; i <total_lockers; i++)
+        {
+            cout << "Locker " << lockers[i].lockerno
+                 << " | Size: " << lockers[i].size
+                 << " | Rent: " << lockers[i].rent
+                 << " | Status: ";
+
+            if(lockers[i].occupied)
+                cout << "Occupied by " << lockers[i].customer.name;
+            else
+                cout << "Vacant";
+
+            cout << endl;
+        }
+    }
+
     
 };
 
 int main(){
+
+    LockerRoom room;
+    int choice,no,year;
+    string name;
+
+    cout<<"Enter Current Year : ";
+    cin>>year;
+
+
+     do
+    {
+        cout << "\n===== BANK LOCKER MANAGEMENT =====\n";
+        cout << "1. Allot Locker\n";
+        cout << "2. Pay Rent\n";
+        cout << "3. Surrender Locker\n";
+        cout << "4. Show Overdue Rents\n";
+        cout << "5. Show All Lockers\n";
+        cout << "6. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        try
+        {
+            switch(choice)
+            {
+                case 1:
+                    cout << "Enter locker number (1-9): ";
+                    cin >> no;
+
+                    cout << "Enter customer name: ";
+                    cin.ignore();
+                    getline(cin, name);
+
+                    room.allotLocker(no, name, year);
+                    break;
+
+                case 2:
+                    cout << "Enter locker number: ";
+                    cin >> no;
+
+                    cout << "Enter payment year: ";
+                    cin >> year;
+
+                    room.payRent(no, year);
+                    break;
+
+                case 3:
+                    cout << "Enter locker number: ";
+                    cin >> no;
+
+                    room.surrenderLocker(no);
+                    break;
+
+                case 4:
+                    cout << "Enter current year: ";
+                    cin >> year;
+
+                    room.showOverDue(year);
+                    break;
+
+                case 5:
+                    room.showLockers();
+                    break;
+
+                case 6:
+                    cout << "Exiting program.\n";
+                    break;
+
+                default:
+                    cout << "Invalid choice!\n";
+            }
+        }
+        catch(string msg)
+        {
+            cout << "Exception: " << msg << endl;
+        }
+
+    } while(choice != 6);
+
     
     return 0;
 }
