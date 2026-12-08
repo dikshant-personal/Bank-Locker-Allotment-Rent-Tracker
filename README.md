@@ -63,5 +63,4 @@ Bank-Locker-Management-System/
 │
 ├── main.cpp          # Complete source code (Classes, File I/O, Menu & Exception Handling)
 ├── lockers.txt       # Auto-generated transaction log file
-├── .gitignore        # Excludes compiled binaries and temporary files
 └── README.md         # Project documentation
