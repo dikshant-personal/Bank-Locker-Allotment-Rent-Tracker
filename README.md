@@ -207,24 +207,10 @@ The program safely handles mistakes like:
 - 🗃️ Connect with a database (MySQL / SQLite)
 - 🧾 Add customer contact details (phone, address)
 
----
-
-## 🤝 Contributing
-
-Contributions are welcome! 🎉
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/NewFeature`)
-3. Commit your changes (`git commit -m "Add NewFeature"`)
-4. Push to the branch (`git push origin feature/NewFeature`)
-5. Open a Pull Request
 
 ---
 
-## 👨‍💻 Author
 
-**Your Name**
-📧 your.email@example.com
-🔗 [GitHub](https://github.com/your-username)
 
 ---
 
